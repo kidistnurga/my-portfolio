@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kidist Nurga | IT Student & Web Developer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS VARIABLES */
+        :root {
+            --primary: #8e81a5;
+            --primary-light: #a78bfa;
+            --secondary: #f59e0b;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --gray: #6b7280;
+            --transition: all 0.3s ease;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+        }
+
+        /* RESET AND BASE STYLES */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; line-height: 1.6; color: var(--dark); background-color: var(--light); overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Quicksand', sans-serif; font-weight: 700; margin-bottom: 1rem; }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* HEADER & NAVIGATION */
+        header { background-color: rgba(255, 255, 255, 0.95); position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: var(--shadow); padding: 1rem 0; }
+        .header-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.8rem; font-weight: 700; color: var(--primary); text-decoration: none; }
+        .logo span { color: var(--secondary); }
+        .nav-links { display: flex; list-style: none; }
+        .nav-links li { margin-left: 2rem; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; transition: var(--transition); }
+        .nav-links a:hover { color: var(--primary); }
+        .mobile-menu-btn { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+
+        /* HERO SECTION */
+        .hero { padding: 10rem 0 6rem; background: linear-gradient(135deg, #f3e8ff 0%, #e0e7ff 100%); text-align: center; }
+        .profile-img { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 6px solid white; box-shadow: var(--shadow); margin-bottom: 2rem; }
+        .tagline { font-size: 1.5rem; color: var(--primary); margin-bottom: 1.5rem; }
+        
+        /* SOCIAL ICONS STYLE */
+        .social-links { margin: 1.5rem 0; display: flex; justify-content: center; gap: 1.5rem; }
+        .social-links a { color: var(--dark); font-size: 1.5rem; transition: var(--transition); }
+        .social-links a:hover { color: var(--primary); transform: translateY(-3px); }
+
+        .btn { padding: 0.8rem 2rem; border-radius: var(--radius); font-weight: 600; text-decoration: none; display: inline-block; transition: var(--transition); border: none; cursor: pointer; }
+        .btn-primary { background-color: var(--primary); color: white; }
+        .btn-secondary { background-color: white; color: var(--primary); border: 2px solid var(--primary); }
+
+        /* ABOUT & SKILLS */
+        section { padding: 5rem 0; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; position: relative; }
+        .section-title::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 60px; height: 4px; background: var(--secondary); border-radius: 2px; }
+        .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+        .skill-item { margin-bottom: 1.5rem; }
+        .skill-name { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+        .skill-bar { height: 8px; background: #e5e7eb; border-radius: 4px; overflow: hidden; }
+        .skill-progress { height: 100%; background: var(--primary); border-radius: 4px; }
+
+        /* PORTFOLIO */
+        .portfolio { background: #f1f5f9; }
+        .portfolio-grid { display: flex; gap: 2rem; overflow-x: auto; padding: 1rem 0 2rem; scroll-snap-type: x mandatory; }
+        .portfolio-item { min-width: 320px; flex-shrink: 0; background: white; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); scroll-snap-align: start; }
+        .portfolio-img { width: 100%; height: 200px; object-fit: cover; }
+        .portfolio-info { padding: 1.5rem; }
+        .tag { background: #e0e7ff; color: var(--primary); padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-right: 5px; }
+
+        /* RESUME/TIMELINE */
+        .timeline { max-width: 800px; margin: 0 auto; border-left: 2px solid #e5e7eb; padding-left: 2rem; position: relative; }
+        .timeline-item { margin-bottom: 3rem; position: relative; }
+        .timeline-item::before { content: ''; position: absolute; left: calc(-2rem - 6px); top: 5px; width: 10px; height: 10px; background: var(--primary); border-radius: 50%; border: 3px solid white; }
+        .timeline-date { font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; }
+
+        /* CONTACT */
+        .contact { background-color: #f8fafc; }
+        .contact-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; }
+        .contact-form { background: white; padding: 2rem; border-radius: var(--radius); box-shadow: var(--shadow); }
+        .form-control { width: 100%; padding: 0.8rem; margin-bottom: 1rem; border: 1px solid #ddd; border-radius: var(--radius); font-family: inherit; }
+
+        /* FOOTER */
+        footer { background: var(--dark); color: white; padding: 3rem 0; text-align: center; }
+        .footer-socials { margin-top: 1rem; }
+        .footer-socials a { color: white; margin: 0 10px; font-size: 1.2rem; transition: var(--transition); }
+        .footer-socials a:hover { color: var(--secondary); }
+
+        /* MOBILE MENU */
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+            .nav-links { position: fixed; top: 70px; left: 0; width: 100%; background: white; flex-direction: column; align-items: center; padding: 2rem 0; box-shadow: var(--shadow); transform: translateY(-150%); transition: 0.3s; }
+            .nav-links.active { transform: translateY(0); }
+            .nav-links li { margin: 1rem 0; }
+            .about-content { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">Kidist<span>Dev</span></a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#resume">Resume</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <img src="image/photo_2025-12-13_21-37-39.jpg" alt="Kidist Nurga" class="profile-img">
+            <h1>Kidist Nurga</h1>
+            <p class="tagline">IT Student, Web Developer, & Systems Analyst</p>
+            
+            <div class="social-links">
+                <a href="https://github.com/YourUsername" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://twitter.com/YourUsername" target="_blank" title="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+                <a href="mailto:kidistnurga12@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+
+            <p>3rd year Information Technology student at Wolkite University. Passionate about building functional digital experiences.</p>
+            <div class="cta-buttons" style="margin-top: 20px;">
+                <a href="#portfolio" class="btn btn-primary">View My Work</a>
+                <a href="#contact" class="btn btn-secondary">Contact Me</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>I am Kidist Nurga, currently pursuing my BSc in Information Technology at Wolkite University. I enjoy solving complex problems through code and designing systems that are both efficient and user-friendly.</p>
+                    <p>My academic focus includes <strong>Software Engineering</strong>, <strong>Database Management</strong>, and <strong>Web Technologies</strong>.</p>
+                </div>
+                <div class="skills">
+                    <div class="skill-item">
+                        <div class="skill-name"><span>Web (HTML/CSS/JS)</span><span>90%</span></div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 90%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name"><span>Java / C#</span><span>85%</span></div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 85%;"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <h2 class="section-title">My Projects</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1556742044-3c52d6e88c62" class="portfolio-img" alt="Shop System">
+                    <div class="portfolio-info">
+                        <h3>Shop Management System</h3>
+                        <p>A full database system built with Oracle SQL.</p>
+                        <span class="tag">Oracle</span><span class="tag">SQL</span>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159" class="portfolio-img" alt="Calculator">
+                    <div class="portfolio-info">
+                        <h3>Scientific Calculator</h3>
+                        <p>A high-performance C# desktop application.</p>
+                        <span class="tag">C#</span><span class="tag">GUI</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="resume" id="resume">
+        <div class="container">
+            <h2 class="section-title">Education & Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">2022 - Present</div>
+                    <div class="timeline-content">
+                        <h3>BSc in Information Technology</h3>
+                        <p><strong>Wolkite University</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Me</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <p><i class="fas fa-envelope"></i> kidistnurga12@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> +251 925515623</p>
+                </div>
+                <div class="contact-form">
+                    <form action="#">
+                        <input type="text" class="form-control" placeholder="Name" required>
+                        <input type="email" class="form-control" placeholder="Email" required>
+                        <textarea class="form-control" rows="5" placeholder="Message" required></textarea>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Kidist Nurga. All rights reserved.</p>
+            <div class="footer-socials">
+                <a href="https://github.com/YourUsername" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://twitter.com/YourUsername" target="_blank"><i class="fab fa-x-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const nav = document.getElementById('navLinks');
+        
+        mobileBtn.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => nav.classList.remove('active'));
+        });
+    </script>
+</body>
+</html>
